@@ -1,0 +1,13 @@
+{
+  "families": {
+    "my-family": {
+      "display": "My Projects",
+      "feedbackForumId": "000000000000000001",
+      "categoryTags": { "Bug": "bug_report", "Feature Request": "feature_request" },
+      "products": {
+        "app-one": { "name": "App One", "tag": "App One" },
+        "app-two": { "name": "App Two", "tag": "App Two" }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "discord-github-sync-announcer",
+  "version": "0.1.0",
+  "description": "Posts new GitHub releases to a Discord forum through a webhook.",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node announce.mjs",
+    "test": "node --test test/"
+  },
+  "license": "MIT"
+}

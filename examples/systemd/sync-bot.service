@@ -1,0 +1,18 @@
+[Unit]
+Description=discord-github-sync Discord bot
+After=network-online.target sync-service.service
+Requires=sync-service.service
+
+[Service]
+User=syncbot
+WorkingDirectory=/opt/discord-github-sync/bot
+EnvironmentFile=/etc/discord-github-sync/bot.env
+ExecStart=/usr/bin/node src/index.js
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/discord-github-sync
+
+[Install]
+WantedBy=multi-user.target

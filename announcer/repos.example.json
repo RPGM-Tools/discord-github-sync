@@ -1,0 +1,12 @@
+{
+  "repos": [
+    {
+      "repo": "your-org/app-one",
+      "displayName": "App One",
+      "webhookEnv": "DISCORD_WEBHOOK_URL",
+      "tagId": "",
+      "roleId": "",
+      "enrolledAt": "2026-01-01T00:00:00Z"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "discord-github-sync-bot",
+  "version": "0.1.0",
+  "description": "Discord forum intake and GitHub news delivery for discord-github-sync.",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "discord.js": "^14.28.1"
+  },
+  "license": "MIT"
+}

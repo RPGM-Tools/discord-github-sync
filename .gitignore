@@ -1,0 +1,14 @@
+node_modules/
+__pycache__/
+*.pyc
+.env
+*.env
+!.env.example
+config.json
+!config.example.json
+repos.json
+!repos.example.json
+announced.json
+state/
+data/
+.claude/

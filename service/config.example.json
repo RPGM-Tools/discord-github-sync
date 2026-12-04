@@ -1,0 +1,33 @@
+{
+  "host": "127.0.0.1",
+  "port": 8787,
+  "state_path": "state/sync-state.json",
+  "source_platform": "discord",
+  "owner_login": "your-github-login",
+  "projects": {
+    "app-one": {
+      "name": "App One",
+      "tracker": "your-org/app-one",
+      "extra_pr_repos": []
+    },
+    "app-two": {
+      "name": "App Two",
+      "tracker": "your-org/tracker",
+      "extra_pr_repos": ["your-org/app-two"]
+    }
+  },
+  "judge": {
+    "shortlist": 8,
+    "min_pick_probability": 0.70,
+    "min_overlap": 2.5,
+    "addendum_min_probability": 0.85,
+    "lexical_flag_score": 0.55
+  },
+  "hooks": {
+    "screen": {"command": "python hooks/screen.py", "required": true, "timeout": 30},
+    "synthesize": {"command": "python hooks/synthesize.py", "timeout": 120},
+    "duplicate": {"command": "python hooks/duplicate.py", "timeout": 60},
+    "announce": {"command": "python hooks/announce.py", "timeout": 60},
+    "closeout": {"command": "python hooks/closeout.py", "timeout": 60}
+  }
+}
