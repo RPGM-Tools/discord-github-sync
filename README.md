@@ -47,7 +47,7 @@ pnpm start
 
 ## Limits
 
-Unit tests cover the Python service and the bot's logic: 24 service tests against a fake GitHub, 16 bot tests against a fake Discord client, and 4 announcer tests. This repository has exercised the live Discord connection only through those fakes, so run the bot against a test server first.
+Unit tests cover the Python service and the bot's logic: 25 service tests against a fake GitHub, 16 bot tests against a fake Discord client, and 4 announcer tests. This repository has exercised the live Discord connection only through those fakes, so run the bot against a test server first.
 
 Moderation, enrollment panels, and a stale-thread nudge scheduler are not included. The service exposes a nudge endpoint, and something else has to call it.
 
@@ -55,6 +55,8 @@ The service has no authentication of its own because it listens only on loopback
 
 ## Documentation
 
+- [docs/SETUP.md](docs/SETUP.md): the ordered walkthrough from nothing to a running link
+- [docs/TESTING.md](docs/TESTING.md): ten end-to-end checks, then hooks and the release announcer
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 - [docs/CONFIGURATION.md](docs/CONFIGURATION.md)
 - [docs/OPERATIONS.md](docs/OPERATIONS.md)

@@ -46,8 +46,13 @@ def labels_for(config, project_key, category, author):
 
 
 def ensure_labels(labels, tracker):
+    """Create only the labels that are missing. Existing labels keep their color and description."""
+    existing = {
+        item.get("name") for item in gh.run_json("label", "list", "--repo", tracker, "--limit", "1000", "--json", "name", default=[])
+    }
     for label in labels:
-        gh.run("label", "create", label, "--repo", tracker, "--color", "6B7280", "--force")
+        if label not in existing:
+            gh.run("label", "create", label, "--repo", tracker, "--color", "6B7280")
 
 
 def plain_synthesis(payload):

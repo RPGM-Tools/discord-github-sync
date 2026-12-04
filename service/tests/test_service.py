@@ -26,6 +26,7 @@ class FakeGitHub:
         self.prs = {}         # repo -> list of dicts
         self.comments = {}    # endpoint -> list of dicts
         self.reviews = {}
+        self.labels = {}      # repo -> existing label names
         self.calls = []
 
     def add_issue(self, repo, title, body="", labels=(), state="OPEN", author="someone", created=None):
@@ -40,7 +41,10 @@ class FakeGitHub:
         self.calls.append(args)
         head = args[:2]
         opt = lambda flag: args[args.index(flag) + 1] if flag in args else None  # noqa: E731
+        if head == ["label", "list"]:
+            return json.dumps([{"name": name} for name in self.labels.get(opt("--repo"), [])])
         if head == ["label", "create"]:
+            self.labels.setdefault(opt("--repo"), []).append(args[2])
             return ""
         if head == ["issue", "create"]:
             repo = opt("--repo")
@@ -135,6 +139,14 @@ class TextTests(unittest.TestCase):
 
 
 class FilingTests(Base):
+    def test_existing_labels_are_left_alone(self):
+        self.gh.labels["org/app"] = ["bug"]
+        filing.file_issue(self.config, self.state, self.payload())
+        created = [call[2] for call in self.gh.calls if call[:2] == ["label", "create"]]
+        self.assertNotIn("bug", created)
+        self.assertIn("source:discord|reporter", created)
+        self.assertFalse(any("--force" in call for call in self.gh.calls))
+
     def test_files_once_and_records_the_thread(self):
         first = filing.file_issue(self.config, self.state, self.payload())
         self.assertEqual(len(first["issues"]), 1)
